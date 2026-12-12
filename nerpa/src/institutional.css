@@ -1,0 +1,59 @@
+/* Institutional design shared with UNERA: serif headings, navy bands, ruled sections, square edges */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap");
+
+:root { --radius: 2px; }
+body :is(h1, h2):not(.cap-scope *) { font-family: "Libre Baskerville", Georgia, serif !important; font-weight: 700 !important; letter-spacing: -0.01em !important; line-height: 1.18 !important; }
+body h1:not(.cap-scope *) { font-size: clamp(2.2rem, 4.6vw, 3.8rem) !important; }
+body section h2:not(.cap-scope *) { font-size: clamp(1.7rem, 3vw, 2.5rem) !important; }
+section h2:not(.cap-scope *)::before { content: ""; display: block; width: 48px; height: 3px; margin-bottom: 18px; background: #f8c757; }
+section .text-center h2::before, section h2.text-center::before { margin-inline: auto; }
+[class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-3xl"], section [class*="rounded-lg"] { border-radius: 2px !important; }
+section [class*="tracking-[0.3em]"] { font-size: 12px; letter-spacing: 0.18em; }
+section .border.border-border { border-top: 3px solid #f8c757; }
+section.bg-card.border-y { background: #111319; border-color: rgba(248,199,87,.35); }
+img.object-cover + div.absolute[class*="bg-gradient"] { background-image: linear-gradient(to top, rgba(8,9,13,.95), rgba(8,9,13,.65) 55%, rgba(8,9,13,.3)) !important; }
+
+/* UNERA menu strip in NERPA colours */
+body .unera-bar { background: #0b0c10; border-color: rgba(255,255,255,.14); }
+body .unera-bar nav a, .unera-bar nav a[aria-current] { color: #fff; }
+body .unera-bar nav a[aria-current] { border-color: #f8c757; }
+body .unera-bar img { background: #fff; padding: 3px 8px; border-radius: 2px; box-sizing: content-box; height: 30px; }
+body .unera-foot { background: #0b0c10; border-top: 3px solid #f8c757; }
+
+/* Mega menu, same structure as UNERA */
+.nx-mega { position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - 118px); overflow-y: auto; background: #0f1116; border-top: 3px solid #f8c757; box-shadow: 0 24px 48px rgba(0,0,0,.55); }
+.nx-mega-inner { max-width: 1280px; margin: 0 auto; padding: 36px 32px 44px; display: grid; grid-template-columns: 260px 1fr; gap: 40px; }
+.nx-mega-intro { border-right: 1px solid rgba(255,255,255,.14); padding-right: 28px; }
+.nx-mega-intro p, .nx-mega h4 { color: #f8c757; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.nx-mega-intro h3 { font: 700 26px/1.25 "Libre Baskerville", Georgia, serif; color: #fff; margin: 10px 0; }
+.nx-mega-intro span { color: #a9b0bc; font-size: 14px; }
+.nx-mega-cols { display: flex; gap: 36px; }
+.nx-mega-cols > div { flex: 1; }
+.nx-mega-cols > div.wide { flex: 2; }
+.nx-mega-cols > div.wide ul { columns: 2; }
+.nx-mega h4 { border-bottom: 1px solid rgba(255,255,255,.14); padding-bottom: 10px; margin-bottom: 8px; }
+.nx-mega li a { display: block; padding: 8px 0; color: #e8eaef; font-size: 14px; }
+.nx-mega li a:hover, .nx-mega li a:focus-visible { color: #f8c757; }
+.nx-acc { width: 100%; color: #fff; }
+.nx-acc summary { font-size: 20px; cursor: pointer; }
+.nx-acc button { display: block; padding: 8px 0 8px 14px; color: #c9ced8; text-align: left; }
+
+/* UNERA type, sections, buttons and mega menu, in NERPA dark and yellow */
+body, body :is(p, li, a, button, input, select, textarea, span, div, h3, h4, h5, h6, header, nav):not(.cap-scope, .cap-scope *, .font-mono) { font-family: "Inter", system-ui, -apple-system, sans-serif !important; }
+body :is(h1, h2, .nx-mega-intro h3):not(.cap-scope *) { font-family: "Libre Baskerville", Georgia, serif !important; }
+section .max-w-7xl { max-width: 1280px; }
+section.py-16, section.py-20 { padding-top: 80px; padding-bottom: 80px; }
+section :is(a, button)[class*="bg-primary"], header a[class*="rounded-md"] { border-radius: 2px !important; font-weight: 600; }
+header nav > :is(a, button) { font-size: 14.5px !important; font-weight: 500; }
+
+.nx-mega-inner { grid-template-columns: 340px 1fr; gap: 0; padding: 0 32px; min-height: 380px; }
+.nx-mega-intro { padding: 40px 36px 40px 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.nx-mega-intro h3 { font-size: 32px; line-height: 1.2; }
+.nx-mega-intro span { font-size: 15px; line-height: 1.55; margin-bottom: 24px; }
+.nx-mega-intro button { border: 1.5px solid #f8c757; background: #f8c757; color: #0b0c10; border-radius: 2px; padding: 11px 22px; font-size: 14px; font-weight: 600; }
+.nx-mega-cols { padding: 36px 0 36px 40px; gap: 40px; }
+.nx-mega h4 { border: 0; padding: 0; color: #9aa1ad; letter-spacing: .9px; font-size: 11.5px; }
+.nx-mega-cols > div.wide ul { column-gap: 40px; }
+.nx-mega li { break-inside: avoid; }
+.nx-mega li a { display: flex; justify-content: space-between; padding: 13px 0; font-size: 15px; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,.1); }
+.nx-mega li a::after { content: "›"; color: #f8c757; }
